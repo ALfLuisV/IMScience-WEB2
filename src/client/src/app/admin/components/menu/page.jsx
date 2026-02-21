@@ -33,7 +33,7 @@ const items = [
         icon: <IconNews stroke={1.25} />,
         label: 'News',
         children: [
-            { key: '5', icon: <IconAppWindow stroke={1.25} />, label: <a href="/site news">Site news</a> },
+            { key: '5', icon: <IconAppWindow stroke={1.25} />, label: <a href="/news">Site news</a> },
             { key: '6', icon: <IconMailbox stroke={1.25} />, label: <a href="/newsletter">Newsletter</a> },
         ],
     },

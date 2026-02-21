@@ -3,6 +3,7 @@ import AuthController from './app/controllers/auth/authController.js'
 import UserController from './app/controllers/user/userController.js'
 import MemberController from './app/controllers/member/memberController.js';
 import EventController from './app/controllers/event/eventController.js';
+import NewsControlller from './app/controllers/news/newsController.js'
 
 function main() {
     const api = Api.build();
@@ -15,6 +16,7 @@ function main() {
     const userController = new UserController();
     const memberController = new MemberController();
     const eventController =  new EventController();
+    const newsController = new NewsControlller();
 
     //*****************************LOGIN******************************************* */
     api.addPostRoute('/login', authController.authenticate.bind(authController), false);
@@ -26,8 +28,13 @@ function main() {
     api.addGetRoute('/members/getAllInternal', memberController.getInternalMember.bind(memberController));
     
     //*********************************CRUD EVENTOS**************************** */
-    api.addPostRoute('/evnts/addEvent', eventController.addMember.bind(eventController), true);
-    api.addGetRoute('/events/getAllevents', eventController.getInternalMember.bind(eventController));
+    // api.addPostRoute('/events/addEvent', eventController.addMember.bind(eventController), true);
+    // api.addGetRoute('/events/getAllevents', eventController.getInternalMember.bind(eventController));
+
+
+    //*********************************CRUD NOTICIAS**************************** */
+    api.addPostRoute('/news/addNews', newsController.addNews.bind(newsController), false);
+    api.addGetRoute('/news/getNews', newsController.getNews.bind(newsController));
 
     // Iniciar o servidor após configurar todas as rotas
     api.start(PORT, HOST);

@@ -10,48 +10,48 @@ import {
 } from '@ant-design/icons';
 import { Button, Input, Space, Table, Typography, Radio, ConfigProvider, Divider, Modal } from 'antd';
 import userProfile from '../../../../public/user.png';
-import AddArticleModal from '../modals/addArticle/page'
+import AddNewsModal from '../modals/addNews/page'
 const { Title } = Typography;
 
 
 
-const news = [
-    {
-        "news_id": 1,
-        "tittle": "Ataques de urso no Japão deixam dois feridos em supermercado e um morto",
-        "content": "O Japão está enfrentando um aumento no número de encontros entre humanos e ursos. Em um incidente recente, um urso entrou em um supermercado, ferindo duas pessoas. Em um ataque separado, um homem foi morto. As autoridades locais estão em alerta e pedem que a população tome cuidado.",
-        "data": "01-10-2025",
-        "tags": "Japão, ataques de animais, ursos, segurança pública"
-    },
-    {
-        "news_id": 2,
-        "tittle": "Crise de reféns em Gaza: Conversas sobre cessar-fogo avançam",
-        "content": "As negociações para um cessar-fogo em Gaza estão mostrando sinais de progresso, com o Hamas anunciando que listas de reféns e prisioneiros foram trocadas com Israel. A comunidade internacional acompanha de perto, na esperança de uma resolução para o conflito que já dura dois anos.",
-        "data": "07-10-2025",
-        "tags": "Gaza, Israel, conflito, cessar-fogo, negociações de paz"
-    },
-    {
-        "news_id": 3,
-        "tittle": "Google expande recursos de IA na busca para mais idiomas",
-        "content": "O Google anunciou a expansão do seu Modo de IA na busca, incluindo o recurso 'Search Live' e suporte para sete novas línguas indianas. A empresa também apresentou o Gemini 2.5 Computer Use, um modelo de IA com habilidades de navegação na web semelhantes às humanas.",
-        "data": "08-10-2025",
-        "tags": "Google, inteligência artificial, tecnologia, busca na web, Gemini"
-    },
-    {
-        "news_id": 4,
-        "tittle": "Mercado de ações dos EUA se recupera com ouro atingindo recordes",
-        "content": "Wall Street viu uma recuperação nas ações, com o S&P 500 subindo 0.5% e se aproximando de sua máxima histórica. O preço do ouro continua a subir, ultrapassando os $4.000 por onça. O mercado financeiro segue aquecido, impulsionado por ações de tecnologia e IA.",
-        "data": "05-10-2025",
-        "tags": "mercado financeiro, ações, Wall Street, ouro, economia"
-    },
-    {
-        "news_id": 5,
-        "tittle": "Nações do rugby se unem para banir jogadores de liga rebelde",
-        "content": "Oito nações do rugby, incluindo a Inglaterra, se comprometeram a banir jogadores que participarem da liga rebelde R360. A decisão visa proteger a integridade das competições oficiais e manter a estrutura atual do esporte.",
-        "data": "04-10-2025",
-        "tags": "rugby, esportes, competições, R360, banimento"
-    }
-]
+// const news = [
+//     {
+//         "news_id": 1,
+//         "tittle": "Ataques de urso no Japão deixam dois feridos em supermercado e um morto",
+//         "content": "O Japão está enfrentando um aumento no número de encontros entre humanos e ursos. Em um incidente recente, um urso entrou em um supermercado, ferindo duas pessoas. Em um ataque separado, um homem foi morto. As autoridades locais estão em alerta e pedem que a população tome cuidado.",
+//         "data": "01-10-2025",
+//         "tags": "Japão, ataques de animais, ursos, segurança pública"
+//     },
+//     {
+//         "news_id": 2,
+//         "tittle": "Crise de reféns em Gaza: Conversas sobre cessar-fogo avançam",
+//         "content": "As negociações para um cessar-fogo em Gaza estão mostrando sinais de progresso, com o Hamas anunciando que listas de reféns e prisioneiros foram trocadas com Israel. A comunidade internacional acompanha de perto, na esperança de uma resolução para o conflito que já dura dois anos.",
+//         "data": "07-10-2025",
+//         "tags": "Gaza, Israel, conflito, cessar-fogo, negociações de paz"
+//     },
+//     {
+//         "news_id": 3,
+//         "tittle": "Google expande recursos de IA na busca para mais idiomas",
+//         "content": "O Google anunciou a expansão do seu Modo de IA na busca, incluindo o recurso 'Search Live' e suporte para sete novas línguas indianas. A empresa também apresentou o Gemini 2.5 Computer Use, um modelo de IA com habilidades de navegação na web semelhantes às humanas.",
+//         "data": "08-10-2025",
+//         "tags": "Google, inteligência artificial, tecnologia, busca na web, Gemini"
+//     },
+//     {
+//         "news_id": 4,
+//         "tittle": "Mercado de ações dos EUA se recupera com ouro atingindo recordes",
+//         "content": "Wall Street viu uma recuperação nas ações, com o S&P 500 subindo 0.5% e se aproximando de sua máxima histórica. O preço do ouro continua a subir, ultrapassando os $4.000 por onça. O mercado financeiro segue aquecido, impulsionado por ações de tecnologia e IA.",
+//         "data": "05-10-2025",
+//         "tags": "mercado financeiro, ações, Wall Street, ouro, economia"
+//     },
+//     {
+//         "news_id": 5,
+//         "tittle": "Nações do rugby se unem para banir jogadores de liga rebelde",
+//         "content": "Oito nações do rugby, incluindo a Inglaterra, se comprometeram a banir jogadores que participarem da liga rebelde R360. A decisão visa proteger a integridade das competições oficiais e manter a estrutura atual do esporte.",
+//         "data": "04-10-2025",
+//         "tags": "rugby, esportes, competições, R360, banimento"
+//     }
+// ]
 
 
 export default function membersPage() {
@@ -70,6 +70,9 @@ export default function membersPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [members, setMembers] = useState([]);
     const [filterKeys, setFilterkeys] = useState([]);
+
+
+    const [news, setNews] = useState([]);
 
     const handleChange = (pagination, filters, sorter) => {
         console.log('Various parameters', pagination, filters, sorter);
@@ -249,38 +252,25 @@ export default function membersPage() {
         },
     ];
 
-
-    async function getInternalMembers() {
-        let members = await axios.get('http://localhost:7777/members/getAllInternal');
-
-        if (members.status !== 200) {
-            alert('Erro ao buscar membros.');
+    async function getNews() {
+        try {
+            let news = await axios.get('http://localhost:7777/news/getNews');
+            return news.data
+        } catch (error) {
+            console.log("Erro ao buscar noticias", error.toString());
         }
-
-        let membersArray = [];
-
-        for (const mem of members.data.memberData) {
-            let line = mem;
-            line.key = mem.member_id;
-            membersArray.push(line);
-        }
-
-        setMembers(membersArray);
-
     }
 
     useEffect(() => {
-        // getInternalMembers()
-        let keywords = setFiltersArray(news);
-
-        setFilterkeys([...keywords].map((key) => {
-            return {
-                text: key.charAt(0).toUpperCase() + key.slice(1),
-                value: key
+        const fetchData = async () => {
+            const data = await getNews();
+            if (data) {
+                console.log(data);
+                setNews(data.newsData);
             }
-        }))
-
-    }, [memberType]);
+        };
+        fetchData();
+    }, []);
 
     return (
         <ConfigProvider
@@ -369,7 +359,7 @@ export default function membersPage() {
                     footer={null}
                     centered
                 >
-                    <AddArticleModal close={() => setIsModalOpen(false)} />
+                    <AddNewsModal close={() => setIsModalOpen(false)} />
                 </Modal>
             </div>
         </ConfigProvider >
