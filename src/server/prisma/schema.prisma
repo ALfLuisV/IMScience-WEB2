@@ -43,6 +43,7 @@ model events {
   mode       event_mode?
   type       String?     @db.VarChar
   audiencia  String?     @db.VarChar
+  description String?     @db.VarChar
 }
 
 model external_members {
@@ -101,6 +102,15 @@ model project_association {
   association_date   DateTime?           @db.Date
   project_associated project_associated? @relation(fields: [member_id], references: [project_associated_id], onDelete: NoAction, onUpdate: NoAction)
   project            project?            @relation(fields: [project_id], references: [project_id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+
+model news {
+  news_id Int     @id @default(autoincrement())
+  tittle  String? @db.VarChar
+  content String? @db.VarChar
+  data    DateTime? @db.Date
+  tags    String? @db.VarChar
 }
 
 model project_participation {
